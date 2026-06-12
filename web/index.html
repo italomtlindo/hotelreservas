@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Íntalado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topo">
+
+        <div class="logo">
+            <h1>🏨 Hotel Íntalado</h1>
+            <p>Gerenciamento de Reservas</p>
+        </div>
+
+        <div>
+            <button onclick="cadastro.classList.remove('oculto')">
+                + Nova Reserva
+            </button>
+
+            <button onclick="cadastroQuarto.classList.remove('oculto')">
+                + Novo Quarto
+            </button>
+        </div>
+
+    </header>
+
+    <section class="hero">
+        <h2>Bem-vindo ao Hotel Íntalado</h2>
+        <p>Gerencie reservas e quartos de forma simples e organizada</p>
+    </section>
+
+    <main>
+
+        <section class="painel">
+
+            <div class="painel-header">
+                <h2>Reservas Cadastradas</h2>
+            </div>
+
+            <div id="reservasContainer">
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="cadastro" class="modal oculto">
+
+        <div class="janela">
+
+            <h2>Nova Reserva</h2>
+
+            <form id="formCad">
+
+                <label>Hóspede</label>
+                <input type="text" id="hospede" required>
+
+                <label>Data de Entrada</label>
+                <input type="date" id="dataEntrada" required>
+
+                <label>Data de Saída</label>
+                <input type="date" id="dataSaida" required>
+
+                <label>Quarto</label>
+                <select id="quartoId" required>
+                </select>
+
+                <div class="acoes">
+
+                    <button type="reset"
+                        onclick="cadastro.classList.add('oculto')">
+                        Cancelar
+                    </button>
+
+                    <button type="submit">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div id="cadastroQuarto" class="modal oculto">
+
+        <div class="janela">
+
+            <h2>Novo Quarto</h2>
+
+            <form id="formQuarto">
+
+                <label>Número do Quarto</label>
+                <input type="number" id="numeroQuarto" required>
+
+                <label>Tipo do Quarto</label>
+                <select id="tipoQuarto" required>
+                    <option value="">Selecione</option>
+                    <option value="Simples">Simples</option>
+                    <option value="Duplo">Duplo</option>
+                    <option value="Luxo">Luxo</option>
+                </select>
+
+
+                <div class="acoes">
+
+                    <button type="reset"
+                        onclick="cadastroQuarto.classList.add('oculto')">
+                        Cancelar
+                    </button>
+
+                    <button type="submit">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div id="detalhes" class="modal oculto">
+
+        <div class="janela">
+
+            <h2 id="tituloReserva">Detalhes da Reserva</h2>
+
+            <label>Hóspede</label>
+            <input type="text" id="hospedeEdit">
+
+            <label>Data de Entrada</label>
+            <input type="date" id="dataEntradaEdit">
+
+            <label>Data de Saída</label>
+            <input type="date" id="dataSaidaEdit">
+
+            <label>Quarto</label>
+            <select id="quartoIdEdit">
+            </select>
+
+            <div class="acoes">
+
+                <button onclick="salvarEdicao()">
+                    Salvar
+                </button>
+
+                <button onclick="excluirReservaAtual()">
+                    Excluir
+                </button>
+
+                <button onclick="detalhes.classList.add('oculto')">
+                    Fechar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
