@@ -1,3 +1,5 @@
+Ítalo Mozer de Sousa
+
 # Hotel Íntalado
 
 ## Descrição do Projeto
